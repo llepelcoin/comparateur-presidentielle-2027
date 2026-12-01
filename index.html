@@ -592,6 +592,37 @@ var INITIAL_PROPOSITIONS = [
     sources: [
       { label: "franceinfo, 30 nov. 2026", url: "https://www.franceinfo.fr/elections/presidentielle/direct-election-presidentielle-les-candidats-du-centre-et-de-la-droite-se-reunissent-autour-de-gerard-larcher-pour-sortir-de-l-impasse_8306520.html" },
       { label: "AFP, 29 nov. 2026" }
+    ] },
+  { id: "p83", candidateId: "tondelier", themeId: "institutions",
+    text: "Annonce un accord « historique » avec LFI pour faire campagne « de toutes nos forces » autour de la candidature de Jean-Luc Mélenchon : les élus écologistes s'engagent à parrainer sa candidature (500 parrainages requis), à participer aux dimensions politiques et opérationnelles de la campagne commune et à son financement, avec un front commun aux législatives anticipées ; l'accord doit être validé par les adhérents du 10 au 13 décembre.",
+    chiffres: [{ valeur: "500", contexte: "parrainages d'élus requis, que les élus écologistes s'engagent à apporter" }, { valeur: "10-13 déc. 2026", contexte: "vote des adhérents écologistes pour valider l'accord" }],
+    sources: [
+      { label: "CNews, 1er déc. 2026", url: "https://www.cnews.fr/france/2026-12-01/le-choix-dagir-ensemble-meme-si-nous-ne-sommes-pas-daccord-sur-tout-lfi-et-les" },
+      { label: "20 Minutes, 1er déc. 2026", url: "https://www.20minutes.fr/politique/4267023-20261201-presidentielle-2027-legislatives-ukraine-concede-lfi-obtenir-soutien-ecologistes-melenchon" }
+    ] },
+  { id: "p84", candidateId: "riner", themeId: "sante",
+    text: "En lançant son site de campagne le 30 novembre, liste dix grandes priorités dont la lutte contre les déserts médicaux et le réinvestissement dans les hôpitaux ; souhaite aussi rendre le sport et la culture accessibles à tous sur le territoire « grâce aux associations ».",
+    chiffres: [{ valeur: "10", contexte: "grandes priorités listées sur le site de campagne" }],
+    sources: [
+      { label: "RTL, 30 nov. 2026", url: "https://www.rtl.fr/actu/politique/presidentielle-2027-teddy-riner-lance-son-site-de-campagne-et-liste-ses-10-priorites-7900702314" }
+    ] },
+  { id: "p85", candidateId: "riner", themeId: "finances",
+    text: "Sur le site de campagne lancé le 30 novembre : stabiliser puis réduire la dette publique en « dépensant moins » et en améliorant l'efficacité de l'administration, et faire en sorte que la France « s'endette principalement auprès des Français » ; défend une « France souveraine » investissant dans la défense, l'industrie, la cybersécurité et l'agriculture.",
+    sources: [
+      { label: "RTL, 30 nov. 2026", url: "https://www.rtl.fr/actu/politique/presidentielle-2027-teddy-riner-lance-son-site-de-campagne-et-liste-ses-10-priorites-7900702314" }
+    ] },
+  { id: "p86", candidateId: "roussel", themeId: "economie",
+    text: "Réindustrialisation : plaide pour un « État stratège » et la planification de la production, en s'appuyant sur la baisse des coûts de l'énergie permise par le nucléaire ; réclame que la nouvelle 2CV électrique de Stellantis soit fabriquée à Poissy (où elle pourrait créer 2 000 emplois) plutôt qu'en Italie, pour « rendre la voiture électrique française accessible à tous ».",
+    chiffres: [{ valeur: "2 000", contexte: "emplois possibles à Poissy / salariés du site Stellantis" }],
+    sources: [
+      { label: "Fabien Roussel 2027 (site officiel), nov. 2026", url: "https://www.fabienroussel2027.fr/" },
+      { label: "Temps Réel 78, 15 oct. 2026", url: "https://tr78.fr/2026/10/15/devant-lusine-stellantis-de-poissy-fabien-roussel-reclame-la-nouvelle-2cv/" }
+    ] },
+  { id: "p87", candidateId: "retailleau", themeId: "institutions",
+    text: "À la veille du dîner convoqué par Gérard Larcher, maintient son souhait d'une primaire assortie de débats télévisés entre les candidats de la droite et du centre, avant un sondage éventuel aux environs de février 2027.",
+    chiffres: [{ valeur: "févr. 2027", contexte: "horizon évoqué pour un sondage de désignation, après des débats télévisés" }],
+    sources: [
+      { label: "LCP, 30 nov. 2026", url: "https://lcp.fr/actualites/presidentielle-2027-de-quoi-vont-parler-attal-philippe-retailleau-et-lisnard-autour-de" }
     ] }
 ];
 
@@ -663,7 +694,12 @@ var DIFFICULTE = {
   p65: { niveau: "Faible", raison: "demande de chiffrage parlementaire" },
   p66: { niveau: "Faible", raison: "calendrier interne du parti" },
   p67: { niveau: "Faible", raison: "ralliement politique déjà acté" },
-  p68: { niveau: "Faible", raison: "engagement de campagne entre candidats" }
+  p68: { niveau: "Faible", raison: "engagement de campagne entre candidats" },
+  p83: { niveau: "Faible", raison: "accord politique interne, vote des adhérents prévu" },
+  p84: { niveau: "Moyenne", raison: "recrutements et restructuration hospitalière coûteux" },
+  p85: { niveau: "Élevée", raison: "retraite de la dette : arbitrages budgétaires lourds" },
+  p86: { niveau: "Élevée", raison: "relocalisation industrielle : incitations financières et pression sur un groupe privé" },
+  p87: { niveau: "Faible", raison: "organisation d'une primaire, procédure connue" }
 };
 function difficulte(p) { return p.difficulte || DIFFICULTE[p.id] || null; }
 
