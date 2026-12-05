@@ -88,11 +88,12 @@ var CANDIDATES = [
   { id: "riner", name: "Teddy Riner", party: "Sans étiquette (société civile)", bloc: "Hors partis", color: "#c99700" },
   { id: "roussel", name: "Fabien Roussel", party: "Parti communiste français", bloc: "Gauche", color: "#8f1d21" },
   { id: "zemmour", name: "Éric Zemmour", party: "Reconquête!", bloc: "Extrême droite", color: "#101f3c" },
-  { id: "villepin", name: "Dominique de Villepin", party: "La France humaniste (sans étiquette)", bloc: "Souverainiste / gaulliste", color: "#6b8e4e" }
+  { id: "villepin", name: "Dominique de Villepin", party: "La France humaniste (sans étiquette)", bloc: "Souverainiste / gaulliste", color: "#6b8e4e" },
+  { id: "bertrand", name: "Xavier Bertrand", party: "Sans étiquette (droite)", bloc: "Droite", color: "#6a4c93" }
 ];
 
-// Axe politique : 1 = extrême gauche → 14 = extrême droite (ordre d'affichage partout)
-var AXE = { melenchon: 1, roussel: 2, tondelier: 3, glucksmann: 4, riner: 5, attal: 6, philippe: 7, lisnard: 8, retailleau: 9, villepin: 10, polony: 11, knafo: 12, lepen: 13, zemmour: 14 };
+// Axe politique : 1 = extrême gauche → 15 = extrême droite (ordre d'affichage partout)
+var AXE = { melenchon: 1, roussel: 2, tondelier: 3, glucksmann: 4, riner: 5, attal: 6, philippe: 7, lisnard: 8, retailleau: 9, bertrand: 10, villepin: 11, polony: 12, knafo: 13, lepen: 14, zemmour: 15 };
 function axeOf(id) { return AXE[id] || 99; }
 function sortedCands() { return CANDIDATES.slice().sort(function (a, b) { return axeOf(a.id) - axeOf(b.id); }); }
 
@@ -648,6 +649,60 @@ var INITIAL_PROPOSITIONS = [
       { label: "franceinfo, 3 déc. 2026", url: "https://www.franceinfo.fr/elections/direct-presidentielle-2027-le-second-quinquennat-d-emmanuel-macron-sera-le-plus-rate-de-la-ve-republique-juge-edouard-philippe_8312049.html" },
       { label: "20 Minutes, 3 déc. 2026", url: "https://www.20minutes.fr/politique/4267364-20261203-direct-presidentielle-2027-distance-philippe-prend-macron-remaniement-gouvernement-vue" }
     ] },
+  { id: "p92", candidateId: "lepen", themeId: "numerique",
+    text: "Au débat IA du sommet Adopt AI : réclame des « puces souveraines » produites en France et en Europe pour ne pas dépendre des États-Unis et de la Chine, et présente l'intelligence artificielle comme un levier pour réduire les effectifs publics.",
+    chiffres: [],
+    sources: [
+      { label: "BFMTV, 4 déc. 2026", url: "https://www.bfmtv.com/tech/intelligence-artificielle/direct-presidentielle-2027-edouard-philippe-marine-le-pen-gabriel-attal-raphael-glucksmann-et-bruno-retailleau-debattent-sur-l-ia_LN-202612040515.html" },
+      { label: "AFP, 4 déc. 2026" }
+    ] },
+  { id: "p93", candidateId: "attal", themeId: "numerique",
+    text: "Au débat IA du sommet Adopt AI : appelle l'Europe et la France à « tenir tête aux États-Unis » sur l'intelligence artificielle, dans le prolongement de son « crédit d'impôt productivité ».",
+    chiffres: [],
+    sources: [
+      { label: "BFMTV, 4 déc. 2026", url: "https://www.bfmtv.com/tech/intelligence-artificielle/direct-presidentielle-2027-edouard-philippe-marine-le-pen-gabriel-attal-raphael-glucksmann-et-bruno-retailleau-debattent-sur-l-ia_LN-202612040515.html" },
+      { label: "AFP, 4 déc. 2026" }
+    ] },
+  { id: "p94", candidateId: "glucksmann", themeId: "numerique",
+    text: "Voit dans l'IA une « révolution civilisationnelle » comparable à l'invention de l'imprimerie, alerte sur le retard pris par la France et veut que les gains de productivité libèrent du temps de travail plutôt que de supprimer des postes.",
+    chiffres: [],
+    sources: [
+      { label: "BFMTV, 4 déc. 2026", url: "https://www.bfmtv.com/tech/intelligence-artificielle/lutte-avec-les-etats-unis-et-la-chine-investissements-massifs-et-souverainete-ce-qu-il-faut-retenir-du-debat-sur-l-ia-entre-les-candidats-a-l-election-presidentielle_AV-202612040638.html" },
+      { label: "20 Minutes, 4 déc. 2026", url: "https://www.20minutes.fr/politique/4267980-20261204-presidentielle-2027-retenir-debat-ia-entre-attal-glucksmann-pen-philippe-retailleau" }
+    ] },
+  { id: "p95", candidateId: "retailleau", themeId: "numerique",
+    text: "Se dit favorable au développement de l'IA à condition d'assouplir les règles européennes, qu'il juge trop contraignantes pour l'innovation, et d'utiliser l'outil pour rendre l'action publique plus efficace.",
+    chiffres: [],
+    sources: [
+      { label: "BFMTV, 4 déc. 2026", url: "https://www.bfmtv.com/tech/intelligence-artificielle/fonctionnaires-en-moins-semaine-de-travail-allegee-regles-europeennes-assouplies-comment-les-candidats-a-l-elysee-veulent-tirer-profit-de-l-intelligence-artificielle_AD-202612040411.html" },
+      { label: "RTL, 4 déc. 2026", url: "https://www.rtl.fr/actu/politique/en-direct-grand-debat-sur-l-ia-suivez-le-face-a-face-de-cinq-candidats-a-la-presidentielle-2027-7900703829" }
+    ] },
+  { id: "p96", candidateId: "lisnard", themeId: "institutions",
+    text: "Défend la suppression des régions et des départements au profit de « provinces » redécoupées, un projet qui suscite une levée de boucliers des présidents de région réunis au congrès Régions de France de Dijon.",
+    chiffres: [{ valeur: "13", contexte: "régions métropolitaines actuelles, créées par la réforme de 2015, que le projet propose de remplacer" }],
+    sources: [
+      { label: "20 Minutes, 3 déc. 2026", url: "https://www.20minutes.fr/politique/4267656-20261203-presidentielle-2027-grotesque-depasse-regions-tres-remontees-contre-nouveaux-projets-redecoupage" },
+      { label: "BFMTV, 5 déc. 2026", url: "https://www.bfmtv.com/politique/elections/presidentielle/faut-il-abandonner-les-regions-bretagne-normandie-ou-hauts-de-france-l-idee-revient-dans-le-debat-de-l-election-presidentielle-au-grand-dam-des-elus-locaux_AD-202612050048.html" }
+    ] },
+  { id: "p97", candidateId: "melenchon", themeId: "institutions",
+    text: "Propose un redécoupage du territoire en « éco-régions », projet contesté par les présidents de région, qui y voient un « big bang institutionnel » sans financement accru.",
+    chiffres: [],
+    sources: [
+      { label: "20 Minutes, 3 déc. 2026", url: "https://www.20minutes.fr/politique/4267656-20261203-presidentielle-2027-grotesque-depasse-regions-tres-remontees-contre-nouveaux-projets-redecoupage" },
+      { label: "Public Sénat, 3 déc. 2026", url: "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-arretez-de-jouer-avec-les-stylos-et-les-crayons-lance-jerome-durain-aux-candidats-qui-veulent-redecouper-la-carte-des-regions" }
+    ] },
+  { id: "p98", candidateId: "lepen", themeId: "institutions",
+    text: "Propose la création d'un « conseiller territorial » unique, fusionnant les fonctions des conseillers départementaux et régionaux, dans le cadre de sa réforme des collectivités.",
+    chiffres: [],
+    sources: [
+      { label: "BFMTV, 5 déc. 2026", url: "https://www.bfmtv.com/politique/elections/presidentielle/faut-il-abandonner-les-regions-bretagne-normandie-ou-hauts-de-france-l-idee-revient-dans-le-debat-de-l-election-presidentielle-au-grand-dam-des-elus-locaux_AD-202612050048.html" },
+      { label: "20 Minutes, 3 déc. 2026", url: "https://www.20minutes.fr/politique/4267656-20261203-presidentielle-2027-grotesque-depasse-regions-tres-remontees-contre-nouveaux-projets-redecoupage" }
+    ] },
+  { id: "p99", candidateId: "roussel", themeId: "institutions",
+    text: "Sur France 2, réaffirme qu'il ne se désistera pas au profit de Jean-Luc Mélenchon malgré les pressions internes au PCF, et appelle à reconquérir les électeurs tentés par l'extrême droite dans le Pas-de-Calais.",
+    chiffres: [{ valeur: "37 000", contexte: "adhérents du PCF, dont Roussel a été réélu à la tête pendant l'été" }],
+    sources: [
+      { label: "AFP, 4 déc. 2026" }
     ] }
 ];
 
@@ -724,7 +779,15 @@ var DIFFICULTE = {
   p84: { niveau: "Moyenne", raison: "recrutements et restructuration hospitalière coûteux" },
   p85: { niveau: "Élevée", raison: "retraite de la dette : arbitrages budgétaires lourds" },
   p86: { niveau: "Élevée", raison: "relocalisation industrielle : incitations financières et pression sur un groupe privé" },
-  p87: { niveau: "Faible", raison: "organisation d'une primaire, procédure connue" }
+  p87: { niveau: "Faible", raison: "organisation d'une primaire, procédure connue" },
+  p92: { niveau: "Élevée", raison: "souveraineté des semi-conducteurs : investissements industriels massifs et longs" },
+  p93: { niveau: "Élevée", raison: "dépend d'une stratégie européenne de souveraineté technologique" },
+  p94: { niveau: "Moyenne", raison: "négociation sociale sur l'aménagement du temps de travail" },
+  p95: { niveau: "Élevée", raison: "suppose de rouvrir des règles européennes jugées contraignantes" },
+  p96: { niveau: "Très élevée", raison: "révision constitutionnelle et forte résistance des collectivités" },
+  p97: { niveau: "Très élevée", raison: "redécoupage complet du territoire, coûts de transition élevés" },
+  p98: { niveau: "Moyenne", raison: "loi organique et résistance des assemblées locales" },
+  p99: { niveau: "Faible", raison: "posture de campagne, sans mise en œuvre technique" }
 };
 function difficulte(p) { return p.difficulte || DIFFICULTE[p.id] || null; }
 
