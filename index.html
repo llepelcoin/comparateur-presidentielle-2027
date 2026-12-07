@@ -828,4 +828,285 @@ var DIFFICULTE = {
   p94: { niveau: "Moyenne", raison: "négociation sociale sur l'aménagement du temps de travail" },
   p95: { niveau: "Élevée", raison: "suppose de rouvrir des règles européennes jugées contraignantes" },
   p96: { niveau: "Très élevée", raison: "révision constitutionnelle et forte résistance des collectivités" },
-  p97: { niveau: "Très élevée", raison: "redé
+  p97: { niveau: "Très élevée", raison: "redécoupage complet du territoire, coûts de transition élevés" },
+  p98: { niveau: "Moyenne", raison: "loi organique et résistance des assemblées locales" },
+  p99: { niveau: "Faible", raison: "posture de campagne, sans mise en œuvre technique" }
+};
+function difficulte(p) { return p.difficulte || DIFFICULTE[p.id] || null; }
+
+// Re-rattachement de thèmes (les fiches restent en base avec leur thème d'origine).
+var THEME_OVERRIDE = {
+  p38: "logement", p39: "logement", p45: "logement", p47: "logement", p48: "logement",
+  p52: "logement", p53: "logement", p54: "logement", p55: "logement", p56: "logement",
+  p57: "logement", p58: "logement", p12: "numerique"
+};
+// Mesures phares mises en avant dans l'onglet du candidat.
+var PHARES = {
+  p5: true,   // Mélenchon : Smic + retraites 60 ans
+  p13: true,  // Knafo : -800 000 postes
+  p17: true,  // Le Pen : 223 000 postes non remplacés
+  p27: true,  // Roussel : 500 000 agents publics
+  p28: true,  // Attal : 100 000 départs volontaires
+  p40: true,  // Roussel : nationalisation TotalEnergies
+  p42: true,  // Le Pen : réforme retraites + capitalisation
+  p44: true,  // Retailleau : retraite à 65 ans
+  p50: true,  // Villepin : loi organique sur les déficits
+  p51: true,  // Villepin : référendum retraites + vote à 16 ans
+  p56: true,  // Philippe : 4 M logements en 10 ans
+  p58: true,  // Tondelier : rénovation 500 000/an + SRU
+  p61: true,  // Zemmour : suppression de l'Arcom
+  p62: true,  // Roussel : carburants 1,60-1,70 €
+  p30: true,  // Glucksmann : salaires enseignants
+  p45: true,  // Glucksmann : 3 000 enfants logés
+  p4: true,   // Polony : priorité production française
+  p9: true,   // Riner : hausse du salaire net
+  p24: true   // Riner : sortie du carcan des 35 heures
+};
+function tOf(p) { return THEME_OVERRIDE[p.id] || p.themeId; }
+
+// ============ ÉTAT ============
+var state = { tab: "themes", theme: THEMES[0].id, cand: CANDIDATES[0].id };
+var props = (function () {
+  try {
+    var saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) return JSON.parse(saved);
+  } catch (e) {}
+  return INITIAL_PROPOSITIONS.slice();
+})();
+function persist() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(props)); } catch (e) {}
+}
+function esc(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function cand(id) { for (var i = 0; i < CANDIDATES.length; i++) if (CANDIDATES[i].id === id) return CANDIDATES[i]; return null; }
+function theme(id) { for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i]; return null; }
+
+// ============ RENDU ============
+var app = document.getElementById("app");
+
+function card(p) {
+  var c = cand(p.candidateId);
+  var src = "";
+  var sources = p.sources || (p.source ? [p.source] : []);
+  if (sources.length > 0) {
+    src = '<div class="src">';
+    for (var i = 0; i < sources.length; i++) {
+      var s = sources[i];
+      src += s.url
+        ? '<a href="' + esc(s.url) + '" target="_blank" rel="noreferrer">↗ ' + esc(s.label) + "</a>"
+        : '<span style="color:#94a3b8">' + esc(s.label) + "</span>";
+      if (i < sources.length - 1) src += ' &nbsp;·&nbsp; ';
+    }
+    src += "</div>";
+  }
+  var chf = "";
+  var chiffres = p.chiffres || [];
+  if (chiffres.length > 0) {
+    chf = '<div class="chiffres">';
+    for (var i = 0; i < chiffres.length; i++) {
+      chf += '<span class="chiffre">📊 <b>' + esc(chiffres[i].valeur) + "</b>" + (chiffres[i].contexte ? " " + esc(chiffres[i].contexte) : "") + "</span>";
+    }
+    chf += "</div>";
+  }
+  var d = difficulte(p);
+  if (d) {
+    var dcol = { "Faible": ["#f0fdf4", "#166534", "#bbf7d0"],
+                 "Moyenne": ["#eff6ff", "#1e40af", "#bfdbfe"],
+                 "Élevée": ["#fff7ed", "#9a3412", "#fed7aa"],
+                 "Très élevée": ["#fef2f2", "#991b1b", "#fecaca"] }[d.niveau] || ["#f8fafc", "#475569", "#e2e8f0"];
+    chf += '<span class="chiffre" style="background:' + dcol[0] + ';color:' + dcol[1] + ';border-color:' + dcol[2] + '">🛠️ Mise en œuvre : <b>' + esc(d.niveau) + "</b>" + (d.raison ? " · " + esc(d.raison) : "") + "</span>";
+  }
+  var del = p.mine ? '<button class="del" title="Supprimer" onclick="removeProp(\'' + p.id + '\')">✕</button>' : "";
+  var badge = (p.mine ? '<span class="badge">ma note</span> ' : "") + (PHARES[p.id] ? '<span class="badge" style="background:#fef9c3;color:#854d0e">⭐ phare</span>' : "");
+  return '<div class="card">' + del +
+    '<div class="who"><span class="dot" style="background:' + c.color + '"></span><b>' + esc(c.name) + "</b><span>" + esc(c.party) + "</span>" + badge + "</div>" +
+    "<p>" + esc(p.text) + "</p>" + chf + src + "</div>";
+}
+
+function render() {
+  var html = "<h1>🇫🇷 Comparateur des programmes — Présidentielle 2027</h1>" +
+    '<p class="sub">1er tour : 18 avril 2027 · 2nd tour : 2 mai 2027 · Parrainages avant le 12 mars 2027</p>' +
+    '<p class="tiny">Outil personnel d\'analyse : qui propose quoi, thème par thème. ' + props.length + " proposition" + (props.length > 1 ? "s" : "") + " enregistrée" + (props.length > 1 ? "s" : "") + " · tes notes sont sauvegardées dans ce navigateur.</p>";
+
+  var tabs = [["themes", "📂 Par thème"], ["candidats", "👤 Par candidat"], ["matrice", "🧮 Vue d'ensemble"], ["ajouter", "➕ Ajouter"]];
+  html += '<p class="tiny" style="margin-top:8px">Candidats classés de l\'extrême gauche à l\'extrême droite.</p>';
+  html += '<nav>';
+  for (var i = 0; i < tabs.length; i++)
+    html += '<button class="tab' + (state.tab === tabs[i][0] ? " active" : "") + '" onclick="setTab(\'' + tabs[i][0] + "')\">" + tabs[i][1] + "</button>";
+  html += "</nav>";
+
+  if (state.tab === "themes") {
+    html += '<div class="chips">';
+    for (var i = 0; i < THEMES.length; i++)
+      html += '<button class="chip' + (state.theme === THEMES[i].id ? " active" : "") + '" onclick="setTheme(\'' + THEMES[i].id + "')\">" + THEMES[i].icon + " " + THEMES[i].label + "</button>";
+    html += "</div>";
+    var t = theme(state.theme);
+    html += "<h2>" + t.icon + " " + t.label + " — propositions</h2>";
+    var list = props.filter(function (p) { return tOf(p) === state.theme; });
+    list.sort(function (a, b) { return (axeOf(a.candidateId) * 1000 + a.id.localeCompare(b.id)) - (axeOf(b.candidateId) * 1000 + b.id.localeCompare(a.id)); });
+    var sc = sortedCands();
+    for (var k = 0; k < sc.length; k++) {
+      var zc = sc[k];
+      var zl = list.filter(function (p) { return p.candidateId === zc.id; });
+      if (zl.length === 0) continue;
+      html += '<div class="card" style="margin:18px 0 10px"><div class="who"><span class="dot" style="background:' + zc.color + '"></span><h3 style="margin:0">' + esc(zc.name) + '</h3></div><p style="margin:4px 0 0">' + esc(zc.party) + ' · ' + esc(zc.bloc) + ' · <b>' + zl.length + "</b> proposition" + (zl.length > 1 ? "s" : "") + "</p></div>";
+      html += '<div class="grid">';
+      for (var i = 0; i < zl.length; i++) html += card(zl[i]);
+      html += "</div>";
+    }
+    if (list.length === 0)
+      html += '<div class="empty">Aucune proposition enregistrée sur ce thème.<br>Ajoute-en via l\'onglet « ➕ Ajouter ».</div>';
+  }
+
+  if (state.tab === "candidats") {
+    html += '<div class="chips">';
+    var scC = sortedCands();
+    for (var i = 0; i < scC.length; i++) {
+      var c = scC[i];
+      html += '<button class="chip' + (state.cand === c.id ? " active" : "") + '" onclick="setCand(\'' + c.id + "')\"><span class=\"dot\" style=\"background:" + c.color + '"></span>' + esc(c.name) + "</button>";
+    }
+    html += "</div>";
+    var c = cand(state.cand);
+    html += '<div class="card" style="margin-bottom:16px"><div class="who"><span class="dot" style="background:' + c.color + '"></span><h2 style="margin:0">' + esc(c.name) + "</h2></div><p>" + esc(c.party) + " · " + esc(c.bloc) + "</p></div>";
+    var any = false;
+    var stars = props.filter(function (p) { return p.candidateId === state.cand && PHARES[p.id]; });
+    if (stars.length > 0) {
+      any = true;
+      html += '<h3 class="sec">⭐ Mesures phares</h3><div class="grid">';
+      for (var i = 0; i < stars.length; i++) html += card(stars[i]);
+      html += "</div>";
+    }
+    for (var j = 0; j < THEMES.length; j++) {
+      var list = props.filter(function (p) { return tOf(p) === THEMES[j].id && p.candidateId === state.cand && !PHARES[p.id]; });
+      if (list.length === 0) continue;
+      any = true;
+      html += '<h3 class="sec">' + THEMES[j].icon + " " + THEMES[j].label + "</h3><div class=\"grid\">";
+      for (var i = 0; i < list.length; i++) html += card(list[i]);
+      html += "</div>";
+    }
+    if (!any) html += '<div class="empty">Aucune proposition enregistrée pour ce candidat. Utilise l\'onglet « ➕ Ajouter ».</div>';
+  }
+
+  if (state.tab === "matrice") {
+    html += "<h2>🧮 Vue d'ensemble de la collecte</h2>" +
+      '<p class="sub" style="margin-bottom:14px">Nombre de propositions par candidat et par thème.</p><table><thead><tr><th style="text-align:left">Candidat</th>';
+    for (var i = 0; i < THEMES.length; i++) html += "<th class=\"c\" title=\"" + esc(THEMES[i].label) + "\">" + THEMES[i].icon + "</th>";
+    html += '<th class="c">Σ</th></tr></thead><tbody>';
+    var scM = sortedCands();
+    for (var i = 0; i < scM.length; i++) {
+      var c = scM[i], total = 0;
+      html += '<tr><td><span class="dot" style="background:' + c.color + '"></span> <b>' + esc(c.name) + "</b></td>";
+      for (var j = 0; j < THEMES.length; j++) {
+        var n = props.filter(function (p) { return p.candidateId === c.id && tOf(p) === THEMES[j].id; }).length;
+        total += n;
+        html += '<td class="c">' + (n > 0 ? '<span class="num">' + n + "</span>" : '<span class="num zero">·</span>') + "</td>";
+      }
+      html += '<td class="c"><b>' + total + "</b></td></tr>";
+    }
+    html += "</tbody></table>";
+  }
+
+  if (state.tab === "ajouter") {
+    html += "<h2>➕ Ajouter une proposition</h2>" +
+      '<div class="note">💾 <b>Sauvegarde automatique</b> : tes notes sont conservées dans ce navigateur, même après fermeture. Utilise « Exporter » pour les transférer vers un autre appareil ou une autre personne (puis « Importer » de l\'autre côté).</div>' +
+      '<form onsubmit="return addProp(event)">' +
+      '<div class="row2"><label>Candidat<select id="f-cand">';
+    var scA = sortedCands();
+    for (var i = 0; i < scA.length; i++)
+      html += '<option value="' + scA[i].id + '">' + esc(scA[i].name) + " — " + esc(scA[i].party) + "</option>";
+    html += '</select></label><label>Thème<select id="f-theme">';
+    for (var i = 0; i < THEMES.length; i++)
+      html += '<option value="' + THEMES[i].id + '">' + THEMES[i].icon + " " + THEMES[i].label + "</option>";
+    html += '</select></label></div>' +
+      '<label>Proposition / position<textarea id="f-text" rows="3" placeholder="Ex. : Ramener l\'âge légal de départ à la retraite à 62 ans…"></textarea></label>' +
+      '<div class="row2"><label>Source 1 (optionnel)<input id="f-srclabel1" placeholder="Ex. : interview BFM, 12 nov. 2026" /></label>' +
+      '<label>Lien source 1 (optionnel)<input id="f-srcurl1" placeholder="https://…" /></label></div>' +
+      '<div class="row2"><label>Source 2 (optionnel)<input id="f-srclabel2" placeholder="Ex. : programme officiel, p. 12" /></label>' +
+      '<label>Lien source 2 (optionnel)<input id="f-srcurl2" placeholder="https://…" /></label></div>' +
+      '<div class="row2"><label>Donnée chiffrée (optionnel)<input id="f-chval" placeholder="Ex. : -50 Md€, 57% → 43%…" /></label>' +
+      '<label>Contexte du chiffre<input id="f-chctxe" placeholder="Ex. : part des énergies fossiles d\'ici 2035" /></label></div>' +
+      '<button class="btn" type="submit">Enregistrer</button>' +
+      '<span class="flash" id="flash"></span></form>' +
+      '<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">' +
+      '<button class="btn ghost" onclick="exportJSON()">⬇ Exporter mes notes (JSON)</button>' +
+      '<button class="btn ghost" onclick="document.getElementById(\'imp\').click()">⬆ Importer des notes (JSON)</button>' +
+      '<input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="importJSON(event)" />' +
+      '<button class="btn ghost" onclick="resetProps()">↺ Réinitialiser</button></div>' +
+      '<p class="tiny">Export/Import : transfère uniquement les propositions ajoutées manuellement ("ma note").</p>';
+  }
+
+  html += '<footer>Candidats déclarés recensés début novembre 2026 — la liste évolue (primaires, désistements possibles). Toujours vérifier les propositions dans les sources originales.</footer>';
+  app.innerHTML = html;
+}
+
+// ============ ACTIONS ============
+window.setTab = function (t) { state.tab = t; render(); };
+window.setTheme = function (t) { state.theme = t; state.tab = "themes"; render(); };
+window.setCand = function (c) { state.cand = c; state.tab = "candidats"; render(); };
+window.removeProp = function (id) { props = props.filter(function (p) { return p.id !== id; }); persist(); render(); };
+window.addProp = function (ev) {
+  ev.preventDefault();
+  var text = document.getElementById("f-text").value.trim();
+  var fl = document.getElementById("flash");
+  if (!text) { fl.textContent = "⚠️ Écris d'abord une proposition."; return false; }
+  var sources = [];
+  [["f-srclabel1", "f-srcurl1"], ["f-srclabel2", "f-srcurl2"]].forEach(function (ids) {
+    var lbl = document.getElementById(ids[0]).value.trim();
+    if (lbl) sources.push({ label: lbl, url: document.getElementById(ids[1]).value.trim() || null });
+  });
+  var chval = document.getElementById("f-chval").value.trim();
+  props.push({
+    id: "u" + Date.now(),
+    candidateId: document.getElementById("f-cand").value,
+    themeId: document.getElementById("f-theme").value,
+    text: text,
+    sources: sources,
+    chiffres: chval ? [{ valeur: chval, contexte: document.getElementById("f-chctxe").value.trim() }] : [],
+    mine: true
+  });
+  persist(); render();
+  return false;
+};
+window.exportJSON = function () {
+  var mine = props.filter(function (p) { return p.mine; });
+  var blob = new Blob([JSON.stringify({ type: "pres2027-notes", propositions: mine }, null, 2)], { type: "application/json" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "notes-presidentielle-2027.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+window.importJSON = function (ev) {
+  var file = ev.target.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function () {
+    try {
+      var data = JSON.parse(reader.result);
+      var incoming = data.propositions || data;
+      if (!(incoming instanceof Array)) throw new Error("format");
+      var existing = {}; props.forEach(function (p) { existing[p.id] = true; });
+      var added = 0;
+      incoming.forEach(function (p) {
+        if (p && p.text && p.candidateId && !existing[p.id]) { p.mine = true; props.push(p); added++; }
+      });
+      persist(); render();
+      alert("Import : " + added + " proposition(s) ajoutée(s).");
+    } catch (e) { alert("Fichier invalide."); }
+  };
+  reader.readAsText(file);
+  ev.target.value = "";
+};
+window.resetProps = function () {
+  if (confirm("Réinitialiser toutes les propositions aux données de base ? Tes notes personnelles seront supprimées.")) {
+    props = INITIAL_PROPOSITIONS.slice();
+    persist(); render();
+  }
+};
+
+render();
+</script>
+</body>
+</html>
+
