@@ -330,8 +330,8 @@ var INITIAL_PROPOSITIONS = [
       { label: "Entrevue, 14 nov. 2026", url: "https://entrevue.fr/presidentielle-2027/presidentielle-2027-les-temps-forts-et-les-propositions-des-cinq-candidats/" }
     ] },
   { id: "p42", candidateId: "lepen", themeId: "travail",
-    text: "Programme retraites présenté le 17 novembre : création d'un « pilier de capitalisation » en plus du système par répartition, et départ possible à 60 ans avec 40 annuités pour e
-ntrées dans la vie active avant 20 ans" }, { valeur: "40 annuités", contexte: "cotisation requise pour ce départ anticipé" }],
+    text: "Programme retraites présenté le 17 novembre : création d'un « pilier de capitalisation » en plus du système par répartition, et départ possible à 60 ans avec 40 annuités pour ceux qui ont commencé à travailler avant 20 ans ; défend aussi l'indexation des aides et des minima sur l'inflation.",
+    chiffres: [{ valeur: "60 ans", contexte: "départ possible avec 40 annuités pour entrées dans la vie active avant 20 ans" }, { valeur: "40 annuités", contexte: "cotisation requise pour ce départ anticipé" }],
     sources: [
       { label: "TF1info, 17 nov. 2026", url: "https://www.tf1info.fr/politique/elections/presidentielle/presidentielle-2027-qui-propose-et-qui-s-oppose-a-l-introduction-d-une-retraite-par-capitalisation-2476357.html" },
       { label: "LCP, 17 nov. 2026", url: "https://lcp.fr/actualites/logement-associations-jeunesse-ce-qu-il-faut-retenir-du-debat-presidentiel-sur-lci" }
@@ -461,8 +461,7 @@ ntrées dans la vie active avant 20 ans" }, { valeur: "40 annuités", contexte: 
       { label: "L'EnerGeek, 17 nov. 2026", url: "https://lenergeek.com/2026/11/17/nationalisation-totalenergies-roussel-carburants-lci-17-novembre-2026/" },
       { label: "Le Courrier des Stratèges, 17 nov. 2026", url: "https://www.lecourrierdesstrateges.fr/roussel-promet-un-carburant-a-1-60-1-70-eur-5-a-7-milliards-par-an-a-la-charge-de-letat/" }
     ] },
-  { id: "p63", candidateId: "
-"riner", themeId: "institutions",
+  { id: "p63", candidateId: "riner", themeId: "institutions",
     text: "Obtient son premier parrainage d'élu déclaré : le député Olivier Serva annonce qu'il accordera son parrainage au candidat pour 2027, saluant « un homme réfléchi », et indique soumettre des propositions précises notamment sur la santé et les Outre-mer.",
     chiffres: [{ valeur: "1 / 500", contexte: "parrainage promis sur les 500 nécessaires pour être officiellement candidat" }],
     sources: [
@@ -578,8 +577,7 @@ ntrées dans la vie active avant 20 ans" }, { valeur: "40 annuités", contexte: 
     text: "Au débat des Gracques puis sur LCI, réaffirme qu'il faudra « construire une coalition des sociaux-démocrates jusqu'à la droite républicaine » pour éviter un deuxième tour entre LFI et le RN ; souhaite que les « modalités de départage » de la primaire soient fixées avant Noël, en réponse directe au refus d'Édouard Philippe (« ceux qui s'opposent à ces modalités, il faut qu'ils proposent autre chose »).",
     chiffres: [{ valeur: "avant Noël", contexte: "échéance demandée pour fixer les modalités de départage de la primaire" }],
     sources: [
-      { label: "BFMTV, 28 nov. 2026", url: "https://www.bfmtv.com/politique/elections/presidentielle/video-presidentielle-2027-pour-eviter-un-deuxieme-tour-entre-lfi-et-le-rn-il-faudra-construire-une-coalition-des-sociaux-democrates-jusqu-a-la-droite-re
-publicaine-reaffirme-gabriel-attal_VN-202611280357.html" },
+      { label: "BFMTV, 28 nov. 2026", url: "https://www.bfmtv.com/politique/elections/presidentielle/video-presidentielle-2027-pour-eviter-un-deuxieme-tour-entre-lfi-et-le-rn-il-faudra-construire-une-coalition-des-sociaux-democrates-jusqu-a-la-droite-republicaine-reaffirme-gabriel-attal_VN-202611280357.html" },
       { label: "TF1 Info (direct LCI), 28 nov. 2026", url: "https://www.tf1info.fr/politique/elections/presidentielle/en-direct-presidentielle-2027-sondage-candidats-le-pen-riner-melenchon-philippe-lisnard-macron-lecornu-les-actualites-du-vendredi-27-novembre-2026-2478445.html" }
     ] },
   { id: "p81", candidateId: "riner", themeId: "international",
@@ -722,8 +720,7 @@ publicaine-reaffirme-gabriel-attal_VN-202611280357.html" },
       { label: "France 3 Régions, 6 déc. 2026", url: "https://france3-regions.franceinfo.fr/hauts-de-france/pas-calais/a-avion-pour-son-premier-meeting-fabien-roussel-confirme-sa-candidature-a-la-presidentielle-et-promet-un-smic-a-2-200-euros-3461852.html" }
     ] },
   { id: "p102", candidateId: "riner", themeId: "institutions",
-    text: "Face aux polémiques et aux démissions dans son équipe de campagne, réaffirme sur X que « sa détermination reste intacte » et qu'il « ira jusqu'au bout », et annonce présenter son programme complet entre la fin décembre et le moi
-s de janvier.",
+    text: "Face aux polémiques et aux démissions dans son équipe de campagne, réaffirme sur X que « sa détermination reste intacte » et qu'il « ira jusqu'au bout », et annonce présenter son programme complet entre la fin décembre et le mois de janvier.",
     chiffres: [{ valeur: "fin déc. 2026 - janv. 2027", contexte: "période annoncée pour la présentation de son programme" }],
     sources: [
       { label: "Entrevue, 7 déc. 2026", url: "https://entrevue.fr/presidentielle-2027/presidentielle-2027-en-pleine-tourmente-teddy-riner-repond/" },
@@ -958,7 +955,6 @@ function card(p) {
       if (i < sources.length - 1) src += ' &nbsp;·&nbsp; ';
     }
     src += "</div>";
-  }
   }
   var chf = "";
   var chiffres = p.chiffres || [];
