@@ -82,18 +82,22 @@ var CANDIDATES = [
   { id: "lisnard", name: "David Lisnard", party: "Nouvelle Énergie", bloc: "Droite", color: "#5290cc" },
   { id: "attal", name: "Gabriel Attal", party: "Renaissance", bloc: "Centre", color: "#7aa8d9" },
   { id: "glucksmann", name: "Raphaël Glucksmann", party: "Place publique / PS (primaire)", bloc: "Centre gauche", color: "#e07a8f" },
-  { id: "tondelier", name: "Marine Tondelier", party: "Les Écologistes", bloc: "Gauche / écologistes", color: "#3fa06a" },
-  { id: "melenchon", name: "Jean-Luc Mélenchon", party: "La France insoumise", bloc: "Gauche", color: "#cc2444" },
+  { id: "melenchon", name: "Jean-Luc Mélenchon", party: "La France insoumise (avec Les Écologistes)", bloc: "Gauche", color: "#cc2444" },
+  { id: "arthaud", name: "Nathalie Arthaud", party: "Lutte ouvrière", bloc: "Extrême gauche", color: "#d1495b" },
+  { id: "batho", name: "Delphine Batho", party: "Génération Écologie", bloc: "Écologiste", color: "#7cb342" },
   { id: "polony", name: "Natacha Polony", party: "Sans étiquette (souverainiste)", bloc: "Souverainiste", color: "#8b5e4b" },
   { id: "riner", name: "Teddy Riner", party: "Sans étiquette (société civile)", bloc: "Hors partis", color: "#c99700" },
   { id: "roussel", name: "Fabien Roussel", party: "Parti communiste français", bloc: "Gauche", color: "#8f1d21" },
   { id: "zemmour", name: "Éric Zemmour", party: "Reconquête!", bloc: "Extrême droite", color: "#101f3c" },
   { id: "villepin", name: "Dominique de Villepin", party: "La France humaniste (sans étiquette)", bloc: "Souverainiste / gaulliste", color: "#6b8e4e" },
-  { id: "bertrand", name: "Xavier Bertrand", party: "Sans étiquette (droite)", bloc: "Droite", color: "#6a4c93" }
+  { id: "bertrand", name: "Xavier Bertrand", party: "Sans étiquette (droite)", bloc: "Droite", color: "#6a4c93" },
+  { id: "asselineau", name: "François Asselineau", party: "Union populaire républicaine", bloc: "Souverainiste", color: "#2e5eaa" },
+  { id: "dupontaignan", name: "Nicolas Dupont-Aignan", party: "Debout la France", bloc: "Souverainiste / droite", color: "#1f6f54" },
+  { id: "lalanne", name: "Francis Lalanne", party: "Sans étiquette", bloc: "Souverainiste", color: "#9a6a4f" }
 ];
 
 // Axe politique : 1 = extrême gauche → 15 = extrême droite (ordre d'affichage partout)
-var AXE = { melenchon: 1, roussel: 2, tondelier: 3, glucksmann: 4, riner: 5, attal: 6, philippe: 7, lisnard: 8, retailleau: 9, bertrand: 10, villepin: 11, polony: 12, knafo: 13, lepen: 14, zemmour: 15 };
+var AXE = { melenchon: 1, arthaud: 2, roussel: 3, batho: 4, glucksmann: 5, riner: 6, attal: 7, philippe: 8, lisnard: 9, retailleau: 10, bertrand: 11, villepin: 12, asselineau: 13, dupontaignan: 14, polony: 15, lalanne: 16, knafo: 17, lepen: 18, zemmour: 19 };
 function axeOf(id) { return AXE[id] || 99; }
 function sortedCands() { return CANDIDATES.slice().sort(function (a, b) { return axeOf(a.id) - axeOf(b.id); }); }
 
@@ -174,8 +178,8 @@ var INITIAL_PROPOSITIONS = [
     sources: [
       { label: "20 Minutes, 9 nov. 2026", url: "https://www.20minutes.fr/politique/4261680-20261109-presidentielle-2027-ministre-marque-buts-sarah-knafo-veut-supprimer-ministere-sports" }
     ] },
-  { id: "p15", candidateId: "tondelier", themeId: "ecologie",
-    text: "Créer un « parc social » d'un million de véhicules électriques, sur le modèle des logements sociaux, en alternative préférée au leasing social du gouvernement.",
+  { id: "p15", candidateId: "melenchon", themeId: "ecologie",
+    text: "Marine Tondelier (Les Écologistes, ralliés à Mélenchon) : créer un « parc social » d'un million de véhicules électriques, sur le modèle des logements sociaux, en alternative préférée au leasing social du gouvernement.",
     chiffres: [{ valeur: "1 million", contexte: "véhicules électriques en parc social" }],
     sources: [
       { label: "TF1info, 9 nov. 2026", url: "https://www.tf1info.fr/politique/elections/presidentielle/en-direct-presidentielle-2027-marine-tondelier-invitee-du-20h-de-tf1-ce-lundi-9-novembre-colere-sociale-crise-lyceenne-pouvoir-d-achat-2474836.html" },
@@ -205,18 +209,6 @@ var INITIAL_PROPOSITIONS = [
     sources: [
       { label: "BFMTV, 8 nov. 2026" },
       { label: "franceinfo, 8 nov. 2026", url: "https://www.franceinfo.fr/replay-magazine/franceinfo/avant-le-20h/revalorisation-du-smic-fabien-roussel-souhaite-l-augmentation-generalisee-des-salaires_8273774.html" }
-    ] },
-  { id: "p21", candidateId: "roussel", themeId: "institutions",
-    text: "Malgré les défections au PCF (députés communistes soutenant Jean-Luc Mélenchon), assure qu'il mènera sa candidature « jusqu'au bout ».",
-    sources: [
-      { label: "Orange actu, 9 nov. 2026", url: "https://actu.orange.fr/politique/presidentielle-malgre-les-defections-roussel-ira-quot-jusqu-au-bout-quot-CNT000002tCsBj.html" },
-      { label: "Journal du Net, nov. 2026", url: "https://www.journaldunet.com/business/action-publique/1557751-fabien-roussel-assure-qu-il-menera-sa-candidature-jusqu-au-bout/" }
-    ] },
-  { id: "p22", candidateId: "zemmour", themeId: "institutions",
-    text: "Officialise sa candidature à la présidentielle au 20H de TF1, pour « conserver une France française », après avoir confirmé « je suis bien candidat ».",
-    sources: [
-      { label: "franceinfo, 10 nov. 2026", url: "https://www.franceinfo.fr/elections/presidentielle/eric-zemmour-leader-du-parti-d-extreme-droite-reconquete-officialise-sa-candidature-a-la-presidentielle_8276858.html" },
-      { label: "Orange actu/AFP, 10 nov. 2026", url: "https://actu.orange.fr/france/eric-zemmour-annonce-sa-candidature-a-la-presidentielle-pour-quot-conserver-une-france-francaise-quot-CNT000002tED9S.html" }
     ] },
   { id: "p24", candidateId: "riner", themeId: "travail",
     text: "Propose de « sortir du carcan figé des 35 heures, mais sans le remettre en question », et de réduire l'écart entre salaire net et salaire brut en allégeant les charges.",
@@ -248,8 +240,8 @@ var INITIAL_PROPOSITIONS = [
       { label: "Capital/Yahoo Finance, 12 nov. 2026", url: "https://fr.finance.yahoo.com/actualites/indemnit%C3%A9-quitter-fonction-publique-gabriel-220438244.html" },
       { label: "franceinfo, 12 nov. 2026", url: "https://www.franceinfo.fr/elections/presidentielle/presidentielle-le-candidat-renaissance-gabriel-attal-promet-qu-il-n-y-aura-pas-de-poste-supprime-dans-l-education-nationale-s-il-est-elu_8278985.html" }
     ] },
-  { id: "p29", candidateId: "tondelier", themeId: "ecologie",
-    text: "Taxer à 20 % les 1 % des héritages les plus élevés : « c'est avec ça qu'on finance ce grand plan de transition » écologique.",
+  { id: "p29", candidateId: "melenchon", themeId: "ecologie",
+    text: "Marine Tondelier (Les Écologistes, ralliés à Mélenchon) : taxer à 20 % les 1 % des héritages les plus élevés : « c'est avec ça qu'on finance ce grand plan de transition » écologique.",
     chiffres: [{ valeur: "20%", contexte: "taxe sur les 1 % des héritages les plus élevés" }],
     sources: [
       { label: "franceinfo, 12 nov. 2026", url: "https://www.franceinfo.fr/elections/presidentielle/direct-presidentielle-2027-education-sante-transports-suivez-les-interviews-de-huit-candidats-dans-le-cadre-de-l-operation-nos-services-publics_8276135.html" }
@@ -259,13 +251,6 @@ var INITIAL_PROPOSITIONS = [
     chiffres: [{ valeur: "+25%", contexte: "hausses de salaire en milieu de carrière" }, { valeur: "+10%", contexte: "pour l'ensemble des enseignants" }],
     sources: [
       { label: "franceinfo, 12 nov. 2026", url: "https://www.franceinfo.fr/elections/presidentielle/direct-presidentielle-2027-education-sante-transports-suivez-les-interviews-de-huit-candidats-dans-le-cadre-de-l-operation-nos-services-publics_8276135.html" }
-    ] },
-  { id: "p31", candidateId: "retailleau", themeId: "institutions",
-    text: "Maintient la primaire de la droite et du centre « même sans Édouard Philippe » : « il ne faut pas l'empêcher », refusant « de donner à un individu particulier un droit de veto » ; réunion des directeurs de campagne Attal-Retailleau-Lisnard annoncée le 17 novembre.",
-    chiffres: [{ valeur: "17 nov. 2026", contexte: "réunion des directeurs de campagne sur la primaire" }],
-    sources: [
-      { label: "BFMTV, 12 nov. 2026", url: "https://www.bfmtv.com/politique/elections/presidentielle/presidentielle-2027-bruno-retailleau-souhaite-une-primaire-de-la-droite-et-du-centre-meme-sans-edouard-philippe_AN-202611120639.html" },
-      { label: "RTL, 12 nov. 2026", url: "https://www.rtl.fr/actu/politique/il-ne-faut-pas-l-empecher-bruno-retailleau-estime-que-la-primaire-a-droite-et-au-centre-pour-la-presidentielle-2027-doit-se-faire-meme-sans-edouard-philippe-7900695502" }
     ] },
   { id: "p32", candidateId: "lepen", themeId: "economie",
     text: "Baisser la TVA à 0 % sur les produits de première nécessité et à 5,5 % sur l'électricité, le gaz et les carburants, pour alléger rapidement les dépenses quotidiennes des ménages (débat TF1/LCI-Restos du Cœur).",
@@ -392,12 +377,6 @@ var INITIAL_PROPOSITIONS = [
       { label: "LCP, 20 nov. 2026", url: "https://lcp.fr/actualites/presidentielle-2027-que-retenir-des-258-propositions-du-programme-de-dominique-de" },
       { label: "20 Minutes, 20 nov. 2026", url: "https://www.20minutes.fr/politique/4264442-20261120-presidentielle-2027-dominique-villepin-entre-campagne-3-sondages" }
     ] },
-  { id: "p52", candidateId: "roussel", themeId: "economie",
-    text: "« France des bâtisseurs » : objectif annuel de 400 000 à 500 000 logements neufs et d'un million de logements rénovés, avec un budget de 10 milliards d'euros ; transformer l'Anah en EPIC centralisant les aides à la construction et à la rénovation (guichet unique), TVA à 5,5 % sur les matériaux biosourcés et aides réservées aux emplois non délocalisables (Sommet de la construction de la FFB).",
-    chiffres: [{ valeur: "400 000 à 500 000", contexte: "logements neufs visés par an" }, { valeur: "1 million", contexte: "logements rénovés par an" }, { valeur: "10 Md€", contexte: "budget global annoncé du plan logement" }, { valeur: "5,5%", contexte: "TVA sur les matériaux biosourcés" }],
-    sources: [
-      { label: "Batiweb, 20 nov. 2026", url: "https://www.batiweb.com/actualites/construction/presidentielle-2027-propositions-candidats-btp-copier-49646" }
-    ] },
   { id: "p53", candidateId: "attal", themeId: "economie",
     text: "Créer une banque publique d'investissement sur le modèle de Bpifrance, pouvant financer jusqu'à 50 % du montant de l'achat de logements (« choc d'offre » sur le logement) ; également une loi de programmation normative et fiscale de trois ans et une refonte du Code de la construction (Sommet de la construction de la FFB, 19 nov.).",
     chiffres: [{ valeur: "50%", contexte: "part maximale d'un achat finançable par la banque publique d'investissement" }],
@@ -429,23 +408,17 @@ var INITIAL_PROPOSITIONS = [
     sources: [
       { label: "Batiweb, 20 nov. 2026", url: "https://www.batiweb.com/actualites/construction/presidentielle-2027-propositions-candidats-btp-copier-49646" }
     ] },
-  { id: "p58", candidateId: "tondelier", themeId: "ecologie",
-    text: "Massifier la rénovation énergétique à 500 000 logements par an (renforcement de MaPrimeRénov', banque publique de la rénovation), doubler les exigences de la loi SRU avec un quota porté à 30 % dans les territoires tendus, et financer le plan par une taxe de 20 % sur les successions supérieures à 20 millions d'euros (rendement estimé : 15 milliards d'euros).",
+  { id: "p58", candidateId: "melenchon", themeId: "ecologie",
+    text: "Marine Tondelier (Les Écologistes, ralliés à Mélenchon) : massifier la rénovation énergétique à 500 000 logements par an (renforcement de MaPrimeRénov', banque publique de la rénovation), doubler les exigences de la loi SRU avec un quota porté à 30 % dans les territoires tendus, et financer le plan par une taxe de 20 % sur les successions supérieures à 20 millions d'euros (rendement estimé : 15 milliards d'euros).",
     chiffres: [{ valeur: "500 000/an", contexte: "logements rénovés énergétiquement, objectif" }, { valeur: "30%", contexte: "quota SRU proposé dans les territoires tendus" }, { valeur: "20 M€", contexte: "seuil des successions soumises à la taxe de 20 %" }, { valeur: "15 Md€", contexte: "rendement estimé de la taxe sur les successions" }],
     sources: [
       { label: "Batiweb, 20 nov. 2026", url: "https://www.batiweb.com/actualites/construction/presidentielle-2027-propositions-candidats-btp-copier-49646" }
     ] },
-  { id: "p59", candidateId: "tondelier", themeId: "travail",
-    text: "Défend un Smic à 2 000 euros bruts, accompagné de dispositifs différenciés pour aider les TPE et PME à l'absorber, et préfère parler de « cotisations » plutôt que de « charges » patronales (Sommet de la construction de la FFB, 19 nov.).",
+  { id: "p59", candidateId: "melenchon", themeId: "travail",
+    text: "Marine Tondelier (Les Écologistes, ralliés à Mélenchon) : défend un Smic à 2 000 euros bruts, accompagné de dispositifs différenciés pour aider les TPE et PME à l'absorber, et préfère parler de « cotisations » plutôt que de « charges » patronales (Sommet de la construction de la FFB, 19 nov.).",
     chiffres: [{ valeur: "2 000 € brut", contexte: "Smic défendu par Les Écologistes" }],
     sources: [
       { label: "Batiweb, 20 nov. 2026", url: "https://www.batiweb.com/actualites/construction/presidentielle-2027-propositions-candidats-btp-copier-49646" }
-    ] },
-  { id: "p60", candidateId: "tondelier", themeId: "institutions",
-    text: "Tend « la main » à Jean-Luc Mélenchon en vue d'une coalition autour de sa candidature, stratégie contestée en interne : Yannick Jadot et Jérémie Iordanoff annoncent leur départ des Écologistes le 19 novembre, dénonçant une « trahison » ; les militants trancheront à mi-décembre.",
-    chiffres: [{ valeur: "mi-déc. 2026", contexte: "vote des militants des Écologistes sur la stratégie présidentielle" }],
-    sources: [
-      { label: "Huffington Post, 20 nov. 2026", url: "https://www.huffingtonpost.fr/politique/article/apres-la-main-tendue-de-tondelier-a-melenchon-yannick-jadot-et-jeremie-iordanoff-quittent-les-ecologistes_361517.html" }
     ] },
   { id: "p61", candidateId: "zemmour", themeId: "institutions",
     text: "Lance sa campagne au premier meeting de Toulon en se posant en « candidat de la liberté de penser, de parler, de dire ce que vous voyez », dénonçant un « totalitarisme d'atmosphère » : suppression de l'Arcom, allègement des règles encadrant les chaînes de télévision et préservation de l'anonymat sur internet, comparé au « secret de l'isoloir ».",
@@ -480,13 +453,6 @@ var INITIAL_PROPOSITIONS = [
     sources: [
       { label: "RTL, 23 nov. 2026", url: "https://www.rtl.fr/actu/politique/on-ne-craint-pas-la-concurrence-sur-rtl-sarah-knafo-dit-croire-plus-que-jamais-a-une-primaire-a-droite-et-assure-qu-il-n-est-absolument-pas-question-qu-eric-zemmour-se-retire-7900699235" },
       { label: "Bourse Inside, nov. 2026", url: "https://bourseinside.fr/edito/aides-aux-etrangers-le-cout-secret-a-20-milliards-deuros-que-sarah-knafo-somme-le-gouvernement-de-reveler/" }
-    ] },
-  { id: "p66", candidateId: "tondelier", themeId: "institutions",
-    text: "Au Congrès des maires, se dit « candidate aujourd'hui, candidate demain, jusqu'à ce qu'on en décide autrement au sein du mouvement », tout en maintenant la main tendue à Jean-Luc Mélenchon et à Raphaël Glucksmann : les militants vote entre le 10 et le 13 décembre.",
-    chiffres: [{ valeur: "10-13 déc. 2026", contexte: "vote des militants des Écologistes : rester candidate ou rallier Mélenchon/Glucksmann" }],
-    sources: [
-      { label: "Public Sénat, 24 nov. 2026", url: "https://www.publicsenat.fr/actualites/politique/main-tendue-des-ecologistes-a-melenchon-je-suis-candidate-aujourdhui-je-serai-candidate-demain-jusqua-ce-quon-en-decide-autrement-au-sein-du-mouvement" },
-      { label: "Le Monde, 19 nov. 2026", url: "https://www.lemonde.fr/politique/article/2026/11/19/presidentielle-2027-marine-tondelier-tente-de-forcer-la-main-des-ecologistes-en-se-disant-prete-a-rallier-jean-luc-melenchon_6813213_823448.html" }
     ] },
   { id: "p67", candidateId: "melenchon", themeId: "institutions",
     text: "Le parti Génération.s de Benoît Hamon annonce son ralliement à sa candidature après un vote des adhérents, avec un accord législatif ; dans le même temps, François Ruffin renonce à se présenter, ce qui accélère la clarification à gauche.",
@@ -554,13 +520,6 @@ var INITIAL_PROPOSITIONS = [
       { label: "20 Minutes, 25 nov. 2026", url: "https://www.20minutes.fr/politique/4265545-20261125-direct-presidentielle-2027-david-lisnard-annonce-reelection-tete-association-maires-france" },
       { label: "AFP, 26-27 nov. 2026" }
     ] },
-  { id: "p77", candidateId: "tondelier", themeId: "institutions",
-    text: "Main tendue à Jean-Luc Mélenchon : « prête » à discuter d'une coalition autour de sa candidature (« je suis candidate aujourd'hui, je serai candidate demain jusqu'à ce qu'on en décide autrement au sein du mouvement »), avec un vote des militants des Écologistes fixé au 13 décembre ; Manuel Bompard accueille favorablement sans conclure d'accord.",
-    chiffres: [{ valeur: "13 déc. 2026", contexte: "vote des militants écologistes sur le positionnement" }],
-    sources: [
-      { label: "Public Sénat, 25 nov. 2026", url: "https://www.publicsenat.fr/actualites/politique/main-tendue-des-ecologistes-a-melenchon-je-suis-candidate-aujourdhui-je-serai-candidate-demain-jusqua-ce-quon-en-decide-autrement-au-sein-du-mouvement" },
-      { label: "franceinfo, 26 nov. 2026", url: "https://www.franceinfo.fr/elections/ou-en-sont-les-rapprochements-entre-la-france-insoumise-et-les-forces-de-gauche-pretes-a-soutenir-jean-luc-melenchon-a-la-presidentielle_8301066.html" }
-    ] },
   { id: "p78", candidateId: "glucksmann", themeId: "ecologie",
     text: "Sur le nucléaire, défend une stratégie « en même temps » en rupture avec une partie de la gauche : pérenniser le nucléaire existant et construire de nouveaux réacteurs, tout en développant massivement les énergies renouvelables pour sortir des énergies fossiles ; juge irréaliste l'objectif insoumis de 100 % renouvelable.",
     chiffres: [{ valeur: "100 % renouvelable", contexte: "objectif de sortie complète du nucléaire en une vingtaine d'années défendu par LFI, jugé irréaliste par Glucksmann" }],
@@ -593,13 +552,6 @@ var INITIAL_PROPOSITIONS = [
     sources: [
       { label: "franceinfo, 30 nov. 2026", url: "https://www.franceinfo.fr/elections/presidentielle/direct-election-presidentielle-les-candidats-du-centre-et-de-la-droite-se-reunissent-autour-de-gerard-larcher-pour-sortir-de-l-impasse_8306520.html" },
       { label: "AFP, 29 nov. 2026" }
-    ] },
-  { id: "p83", candidateId: "tondelier", themeId: "institutions",
-    text: "Annonce un accord « historique » avec LFI pour faire campagne « de toutes nos forces » autour de la candidature de Jean-Luc Mélenchon : les élus écologistes s'engagent à parrainer sa candidature (500 parrainages requis), à participer aux dimensions politiques et opérationnelles de la campagne commune et à son financement, avec un front commun aux législatives anticipées ; l'accord doit être validé par les adhérents du 10 au 13 décembre.",
-    chiffres: [{ valeur: "500", contexte: "parrainages d'élus requis, que les élus écologistes s'engagent à apporter" }, { valeur: "10-13 déc. 2026", contexte: "vote des adhérents écologistes pour valider l'accord" }],
-    sources: [
-      { label: "CNews, 1er déc. 2026", url: "https://www.cnews.fr/france/2026-12-01/le-choix-dagir-ensemble-meme-si-nous-ne-sommes-pas-daccord-sur-tout-lfi-et-les" },
-      { label: "20 Minutes, 1er déc. 2026", url: "https://www.20minutes.fr/politique/4267023-20261201-presidentielle-2027-legislatives-ukraine-concede-lfi-obtenir-soutien-ecologistes-melenchon" }
     ] },
   { id: "p84", candidateId: "riner", themeId: "sante",
     text: "En lançant son site de campagne le 30 novembre, liste dix grandes priorités dont la lutte contre les déserts médicaux et le réinvestissement dans les hôpitaux ; souhaite aussi rendre le sport et la culture accessibles à tous sur le territoire « grâce aux associations ».",
@@ -712,20 +664,6 @@ var INITIAL_PROPOSITIONS = [
       { label: "BFMTV, 7 déc. 2026" },
       { label: "Afreeque, 7 déc. 2026", url: "https://afreeque.com/fr/news/roussel-veut-reduire-de-30-la-facture-d-energie-des-menages" }
     ] },
-  { id: "p101", candidateId: "roussel", themeId: "economie",
-    text: "En meeting à Avion, annonce vouloir produire en France un million de petits véhicules électriques « accessibles à tous à moins de 10 000 euros à l'achat », mesure de réindustrialisation automobile.",
-    chiffres: [{ valeur: "1 million", contexte: "petits véhicules électriques produits en France" }, { valeur: "10 000 €", contexte: "prix d'achat visé" }],
-    sources: [
-      { label: "BFMTV, 6 déc. 2026", url: "https://www.bfmtv.com/politique/video-presidentielle-nous-proposons-de-produire-en-france-un-million-de-petits-vehicules-electriques-accessibles-a-tous-a-moins-de-10-000-euros-a-l-achat-annonce-fabien-roussel-candidat-pcf_VN-202612060294.html" },
-      { label: "France 3 Régions, 6 déc. 2026", url: "https://france3-regions.franceinfo.fr/hauts-de-france/pas-calais/a-avion-pour-son-premier-meeting-fabien-roussel-confirme-sa-candidature-a-la-presidentielle-et-promet-un-smic-a-2-200-euros-3461852.html" }
-    ] },
-  { id: "p102", candidateId: "riner", themeId: "institutions",
-    text: "Face aux polémiques et aux démissions dans son équipe de campagne, réaffirme sur X que « sa détermination reste intacte » et qu'il « ira jusqu'au bout », et annonce présenter son programme complet entre la fin décembre et le mois de janvier.",
-    chiffres: [{ valeur: "fin déc. 2026 - janv. 2027", contexte: "période annoncée pour la présentation de son programme" }],
-    sources: [
-      { label: "Entrevue, 7 déc. 2026", url: "https://entrevue.fr/presidentielle-2027/presidentielle-2027-en-pleine-tourmente-teddy-riner-repond/" },
-      { label: "L'Hémicycle, déc. 2026", url: "https://lhemicycle.com/candidat/teddy-riner/" }
-    ] },
   { id: "p103", candidateId: "retailleau", themeId: "numerique",
     text: "Au débat IA du sommet Adopt AI, chiffre à 300 000 le nombre de postes de fonctionnaires économisés grâce à l'IA (en ne remplaçant qu'un départ à la retraite sur deux, hors hôpitaux), et réclame une « dérogation sur trois ans » aux règlements européens sur l'IA et les données personnelles pour les projets stratégiques.",
     chiffres: [{ valeur: "300 000", contexte: "postes de fonctionnaires économisés grâce à l'IA" }, { valeur: "3 ans", contexte: "dérogation demandée aux règles européennes IA et données" }],
@@ -748,8 +686,8 @@ var INITIAL_PROPOSITIONS = [
       { label: "AFP, 4 déc. 2026" }
     ] },
   { id: "p106", candidateId: "roussel", themeId: "economie",
-    text: "Précise sa mesure automobile : porter l'aide publique maximale à l'achat d'un véhicule électrique de 7 000 à 10 000 euros, réservée aux voitures assemblées en France, avec un objectif de prix inférieur à 10 000 euros à l'achat ou à moins de 100 euros par mois avec les aides de l'État.",
-    chiffres: [{ valeur: "7 000 € → 10 000 €", contexte: "hausse de l'aide publique maximale à l'achat" }, { valeur: "100 €/mois", contexte: "coût mensuel visé avec les aides de l'État" }],
+    text: "Annonce en meeting à Avion de produire en France un million de petits véhicules électriques « accessibles à tous », puis précise sa mesure : porter l'aide publique maximale à l'achat d'un véhicule électrique de 7 000 à 10 000 euros, réservée aux voitures assemblées en France, avec un objectif de prix inférieur à 10 000 euros à l'achat ou à moins de 100 euros par mois avec les aides de l'État.",
+    chiffres: [{ valeur: "1 million", contexte: "petits véhicules électriques produits en France" }, { valeur: "7 000 € → 10 000 €", contexte: "hausse de l'aide publique maximale à l'achat" }, { valeur: "100 €/mois", contexte: "coût mensuel visé avec les aides de l'État" }],
     sources: [
       { label: "BFMTV, 7 déc. 2026", url: "https://www.bfmtv.com/economie/entreprises/industries/fabien-roussel-veut-produire-en-france-1-million-de-voitures-electriques-a-moins-de-10-000-euros-la-promesse-du-candidat-communiste-a-l-elysee-tient-elle-la-route-sur-le-plan-industriel_AV-202612070600.html" },
       { label: "Politique Matin, 7 déc. 2026", url: "https://www.politiquematin.fr/fabien-roussel-bfmtv-aide-10000-euros-voiture-electrique-fabriquee-france-7-decembre-2026" }
@@ -779,8 +717,8 @@ var INITIAL_PROPOSITIONS = [
     sources: [
       { label: "AFP, 8 déc. 2026" }
     ] },
-  { id: "p111", candidateId: "tondelier", themeId: "ecologie",
-    text: "S'oppose à la construction de nouveaux réacteurs nucléaires annoncée par Emmanuel Macron : « ils ne savent pas les financer (…) ça engage les finances publiques de l'État jusque 2100 sur quelque chose qu'on ne sait pas financer ».",
+  { id: "p111", candidateId: "melenchon", themeId: "ecologie",
+    text: "Marine Tondelier (Les Écologistes, ralliés à Mélenchon) : s'oppose à la construction de nouveaux réacteurs nucléaires annoncée par Emmanuel Macron : « ils ne savent pas les financer (…) ça engage les finances publiques de l'État jusque 2100 sur quelque chose qu'on ne sait pas financer ».",
     chiffres: [{ valeur: "2100", contexte: "horizon d'engagement des finances publiques dénoncé par la patronne des Écologistes" }],
     sources: [
       { label: "TF1 Info (direct), 9 déc. 2026", url: "https://tf1info.fr/politique/elections/presidentielle/direct-presidentielle-budget-2027-securite-sociale-etat-retraites-lycees-censurer-ou-pas-marine-le-pen-fait-monter-la-pression-apres-le-49-3-de-sebastien-lecornu-les-dernieres-informations-de-ce-mercedi-9-decembre-2026-2480777.html" }
@@ -794,12 +732,6 @@ var INITIAL_PROPOSITIONS = [
   { id: "p113", candidateId: "philippe", themeId: "institutions",
     text: "Publie « Le pari de la vérité », ouvrage dans lequel il dessine son début de mandat et sa conception de la présidence, tout en refusant de changer de stratégie de campagne malgré sa baisse dans les sondages et l'ascension de David Lisnard.",
     chiffres: [],
-    sources: [
-      { label: "AFP, 9 déc. 2026" }
-    ] },
-  { id: "p114", candidateId: "tondelier", themeId: "institutions",
-    text: "Les adhérents des Écologistes votent jusqu'au dimanche 13 décembre sur l'accord de coalition avec LFI : dans le document envoyé aux militants, elle argue que voter pour cet accord, « c'est prendre acte de la dynamique populaire indéniable autour de la candidature de Jean-Luc Mélenchon » et du fait que « la gauche pourrait être au deuxième tour de l'élection présidentielle et l'emporter ».",
-    chiffres: [{ valeur: "13 déc. 2026", contexte: "fin du vote des adhérents écologistes sur l'accord avec LFI" }],
     sources: [
       { label: "AFP, 9 déc. 2026" }
     ] },
@@ -822,24 +754,11 @@ var INITIAL_PROPOSITIONS = [
     sources: [
       { label: "AFP, 10 déc. 2026" }
     ] },
-  { id: "p118", candidateId: "roussel", themeId: "economie",
-    text: "« Relancer l'économie par les salaires, c'est remettre de l'essence dans le moteur » : fait du pouvoir d'achat par les salaires le moteur de la réindustrialisation, avec la défense de l'énergie nucléaire et de la « souveraineté industrielle » comme priorités ; refuse tout compromis sur ces convictions.",
-    sources: [
-      { label: "RCF, 8 déc. 2026", url: "https://www.rcf.fr/articles/actualite/fabien-roussel-relancer-leconomie-par-les-salaires-cest-remettre-de-lessence" },
-      { label: "PCF, déc. 2026", url: "https://www.pcf.fr/souverainete_industrielle" }
-    ] },
   { id: "p119", candidateId: "riner", themeId: "international",
     text: "Après les propos de Vladimir Poutine se disant prêt à « rétablir des relations pleines et entières » avec la France, déclare sur X avoir été « à l'écoute des propos tenus aujourd'hui par le président russe » et affirme que sa « priorité est de protéger la paix » ; avait auparavant estimé que la guerre en Ukraine « n'est pas notre guerre ».",
     sources: [
       { label: "franceinfo, 10 déc. 2026", url: "https://www.franceinfo.fr/elections/direct-presidentielle-2027-les-adherents-des-ecologistes-votent-jusqu-a-dimanche-sur-l-accord-de-coalition-avec-lfi_8322930.html" },
       { label: "20 Minutes, 10 déc. 2026", url: "https://www.20minutes.fr/politique/4269292-20261210-presidentielle-2027-ecoute-propos-president-russe-quand-teddy-riner-reparle-ukraine" }
-    ] },
-  { id: "p120", candidateId: "tondelier", themeId: "institutions",
-    text: "Accord de coalition avec La France insoumise (annoncé le 30 nov.) soumis au vote des adhérents du 10 au 13 décembre : prévoit son retrait au profit de Jean-Luc Mélenchon, le soutien commun à sa candidature et des candidatures communes aux législatives ; appelle à valider cet accord malgré les réticences internes.",
-    chiffres: [{ valeur: "10–13 déc. 2026", contexte: "vote des adhérents des Écologistes sur l'accord de coalition avec LFI" }, { valeur: "2–3%", contexte: "intentions de vote créditées à Marine Tondelier dans les sondages" }],
-    sources: [
-      { label: "France 24, 10 déc. 2026", url: "https://www.france24.com/fr/france/20261210-france-presidentielle-2027-les-ecologistes-se-prononcent-accord-coalition-la-france-insoumise-tondelier-melenchon" },
-      { label: "LCP, 10 déc. 2026", url: "https://lcp.fr/actualites/presidentielle-2027-les-ecologistes-votent-jusqu-a-dimanche-pour-valider-l-accord-avec" }
     ] },
   { id: "p121", candidateId: "melenchon", themeId: "institutions",
     text: "Protocole d'accord de coalition avec Les Écologistes : soutient commun à sa candidature portant le programme « L'Avenir en commun » comme socle, campagnes menées ensemble et candidatures communes aux législatives ; plusieurs cadres écologistes regrettent que le programme insoumis serve de base unique.",
@@ -848,17 +767,19 @@ var INITIAL_PROPOSITIONS = [
       { label: "LCP, 10 déc. 2026", url: "https://lcp.fr/actualites/presidentielle-2027-les-ecologistes-votent-jusqu-a-dimanche-pour-valider-l-accord-avec" }
     ] },
   { id: "p122", candidateId: "retailleau", themeId: "institutions",
-    text: "« Il faudra un seul candidat » à droite et au centre : plaide de nouveau pour une primaire de la droite et du centre pour départager les candidats, en déplacement à Rouen le 11 décembre ; s'oppose en cela à Édouard Philippe, hostile à ce mode de désignation.",
+    text: "« Il faudra un seul candidat » à droite et au centre : plaide de nouveau pour une primaire de la droite et du centre assortie de débats télévisés, avec un éventuel sondage vers février 2027, en déplacement à Rouen le 11 décembre ; s'oppose en cela à Édouard Philippe, hostile à ce mode de désignation (« il ne faut pas l'empêcher », refuse « de donner à un individu particulier un droit de veto »).",
+    chiffres: [{ valeur: "février 2027", contexte: "sondage éventuel envisagé après les débats de la primaire" }],
     sources: [
       { label: "franceinfo, 11 déc. 2026", url: "https://www.franceinfo.fr/elections/direct-presidentielle-2027-plusieurs-candidats-sont-en-deplacement-vendredi-de-la-manche-aux-antilles_8324694.html" },
       { label: "France 3 Normandie, 11 déc. 2026", url: "https://france3-regions.franceinfo.fr/normandie/seine-maritime/rouen/presidentielles-2027-sur-les-terres-d-edouard-philippe-bruno-retailleau-veut-renverser-la-table-3464750.html" }
     ] },
   { id: "p123", candidateId: "roussel", themeId: "logement",
-    text: "Au congrès de la FNAIM : « je suis un communiste qui est pour la propriété » — construire 2 millions de logements en cinq ans dont 1 million dans le parc social, consacrer 5 milliards d'euros supplémentaires par an à la rénovation, renforcer le prêt à taux zéro via un pôle bancaire public et encadrer les loyers dans les zones tendues.",
-    chiffres: [{ valeur: "2 M", contexte: "logements construits en 5 ans, dont 1 million dans le parc social" }, { valeur: "5 Md€/an", contexte: "moyens supplémentaires consacrés à la rénovation" }],
+    text: "Au congrès de la FNAIM : « je suis un communiste qui est pour la propriété » — construire 2 millions de logements en cinq ans dont 1 million dans le parc social, consacrer 5 milliards d'euros supplémentaires par an à la rénovation, renforcer le prêt à taux zéro via un pôle bancaire public et encadrer les loyers dans les zones tendues ; plan « France des bâtisseurs » complété au Sommet de la construction de la FFB : transformer l'Anah en EPIC centralisant les aides (guichet unique) et TVA à 5,5 % sur les matériaux biosourcés.",
+    chiffres: [{ valeur: "2 M", contexte: "logements construits en 5 ans, dont 1 million dans le parc social" }, { valeur: "5 Md€/an", contexte: "moyens supplémentaires consacrés à la rénovation" }, { valeur: "10 Md€", contexte: "budget global annoncé du plan logement (Sommet de la FFB)" }, { valeur: "5,5 %", contexte: "TVA sur les matériaux biosourcés" }],
     sources: [
       { label: "BFMTV, 8 déc. 2026", url: "https://www.bfmtv.com/immobilier/je-suis-un-communiste-pour-la-propriete-fabien-roussel-deplore-qu-un-ouvrier-ne-puisse-plus-acheter-sa-maison_AV-202612080746.html" },
-      { label: "Politique Matin, 8 déc. 2026", url: "https://www.politiquematin.fr/fabien-roussel-bfm-business-congres-fnaim-pret-taux-zero-logement-8-decembre-2026" }
+      { label: "Politique Matin, 8 déc. 2026", url: "https://www.politiquematin.fr/fabien-roussel-bfm-business-congres-fnaim-pret-taux-zero-logement-8-decembre-2026" },
+      { label: "Batiweb, 20 nov. 2026", url: "https://www.batiweb.com/actualites/construction/presidentielle-2027-propositions-candidats-btp-copier-49646" }
     ] },
   { id: "p124", candidateId: "lepen", themeId: "economie",
     text: "Pouvoir d'achat bancaire : « interdire les frais abusifs », imposer la gratuité des services bancaires essentiels et obliger les banques à rémunérer les comptes courants ; les banques (dont le Crédit Mutuel) répondent que ces mesures dégraderaient le modèle de la banque de détail.",
@@ -866,12 +787,6 @@ var INITIAL_PROPOSITIONS = [
     sources: [
       { label: "20 Minutes, 8 déc. 2026", url: "https://www.20minutes.fr/politique/4268754-20261208-presidentielle-2027-pen-veut-interdire-frais-abusifs-remunerer-comptes-banques-repondent" },
       { label: "RMC/BFM, 9 déc. 2026", url: "https://rmc.bfmtv.com/actualites/politique/presidentielle-marine-le-pen-veut-imposer-la-gratuite-des-services-bancaires-essentiels-les-banques-mettent-en-garde_AV-202612090624.html" }
-    ] },
-  { id: "p125", candidateId: "riner", themeId: "institutions",
-    text: "« Acte 2 » de sa candidature après deux semaines de silence : réapparu sur les réseaux avec le hashtag #LeMondeIlEstMéchant, il assure qu'il ira « jusqu'au bout de cette campagne » malgré un sondage IFOP-Fiducial Sud Radio/LCI le créditant de 1,5 % ; son équipe s'est recomposée après les départs de cinq membres clés (communication, relations presse, parrainages, santé).",
-    chiffres: [{ valeur: "1,5%", contexte: "intentions de vote dans le sondage IFOP-Fiducial pour Sud Radio et LCI" }, { valeur: "5", contexte: "membres clés de l'équipe de campagne partis ou distanciés fin nov. - début déc." }],
-    sources: [
-      { label: "Sud Radio, 11 déc. 2026", url: "https://www.sudradio.fr/sud-radio/presidentielle-2027-apres-le-brouillon-teddy-riner-entre-dans-lacte-2-de-sa-candidature" }
     ] },
   { id: "p126", candidateId: "polony", themeId: "institutions",
     text: "Premier meeting de campagne : « je suis la candidate de cette civilisation à la française », se pose en défenseure de l'identité et de la culture françaises face à ce qu'elle juge être une renonciation de la classe politique.",
@@ -904,7 +819,7 @@ var INITIAL_PROPOSITIONS = [
     sources: [
       { label: "CNews, 13 déc. 2026", url: "https://www.cnews.fr/france/2026-12-13/presidentielle-2027-que-proposent-les-principaux-candidats-sur-le-logement" }
     ] },
-  { id: "p131", candidateId: "tondelier", themeId: "institutions",
+  { id: "p131", candidateId: "melenchon", themeId: "institutions",
     text: "Les adhérents des Écologistes approuvent à 67 % des suffrages exprimés (participation de 75 %) l'accord de coalition avec LFI : elle retire sa candidature et se rallie à Jean-Luc Mélenchon (« je quitte la course à l'Élysée, mais sûrement pas le débat présidentiel »), en assumant que « une coalition, ce n'est pas une fusion » ; le ralliement est dénoncé par Yannick Jadot (« trahison »), Noël Mamère (« capitulation ») et Pierre Hurmic, qui quitte le parti.",
     chiffres: [{ valeur: "67%", contexte: "suffrages exprimés en faveur de l'accord de coalition avec LFI (participation 75 %)" }, { valeur: "68 / 700", contexte: "départs enregistrés depuis l'annonce, contre 700 nouvelles adhésions, selon Marine Tondelier" }],
     sources: [
@@ -990,9 +905,11 @@ var INITIAL_PROPOSITIONS = [
       { label: "AFP, 14 déc. 2026" }
     ] },
   { id: "p146", candidateId: "riner", themeId: "institutions",
-    text: "Dans un communiqué, défend sa candidature malgré un début de campagne chaotique : « ma démarche est sincère » ; se veut un « Président de rassemblement pour notre pays si divisé alors que nous avons tellement de talents et d'énergie positive ». La Fédération française de judo le déclare « en pause » le temps de la campagne.",
+    text: "Dans un communiqué, défend sa candidature malgré un début de campagne chaotique : « ma démarche est sincère » ; se veut un « Président de rassemblement pour notre pays si divisé alors que nous avons tellement de talents et d'énergie positive ». La Fédération française de judo le déclare « en pause » le temps de la campagne ; réapparition après deux semaines de silence (#LeMondeIlEstMéchant), malgré un sondage IFOP-Fiducial Sud Radio/LCI le créditant de 1,5 % ; équipe recomposée après les départs de cinq membres clés (communication, relations presse, parrainages, santé) ; programme complet annoncé entre fin décembre et janvier.",
+    chiffres: [{ valeur: "1,5 %", contexte: "intentions de vote dans le sondage IFOP-Fiducial pour Sud Radio et LCI" }, { valeur: "5", contexte: "membres clés de l'équipe de campagne partis ou distanciés fin nov. - début déc." }],
     sources: [
-      { label: "RMC Sport, 15 déc. 2026", url: "https://rmcsport.bfmtv.com/judo/ma-demarche-est-sincere-riner-defend-sa-candidature-a-l-election-presidentielle-malgre-un-debut-de-campagne-chaotique_AV-202612150751.html" }
+      { label: "RMC Sport, 15 déc. 2026", url: "https://rmcsport.bfmtv.com/judo/ma-demarche-est-sincere-riner-defend-sa-candidature-a-l-election-presidentielle-malgre-un-debut-de-campagne-chaotique_AV-202612150751.html" },
+      { label: "Sud Radio, 11 déc. 2026", url: "https://www.sudradio.fr/sud-radio/presidentielle-2027-apres-le-brouillon-teddy-riner-entre-dans-lacte-2-de-sa-candidature" }
     ] },
   { id: "p147", candidateId: "lepen", themeId: "institutions",
     text: "Condamnée le 7 juillet en appel à un an de bracelet électronique dans l'affaire des assistants parlementaires du FN au Parlement européen, affirme sur BFMTV être prête à « faire campagne avec un boulet au pied, avec les mains liées dans le dos » si son pourvoi était rejeté ou retiré, « s'il s'agit de sauver mon pays ».",
@@ -1034,7 +951,7 @@ var INITIAL_PROPOSITIONS = [
       { label: "AFP, 16 déc. 2026" },
       { label: "Sud Radio, 16 déc. 2026", url: "https://www.sudradio.fr/politique/presidentielle-2027-teddy-riner-a-la-relance-apres-avoir-travaille-ses-lignes-de-programme" }
     ] },
-  { id: "p153", candidateId: "tondelier", themeId: "institutions",
+  { id: "p153", candidateId: "melenchon", themeId: "institutions",
     text: "Tout en défendant le ralliement des Écologistes à Jean-Luc Mélenchon (qu'elle juge non « foncièrement antisémite »), le met en garde après la polémique des messages partagés sur Facebook : un travail de « clarification, de réparation, de réconciliation » est indispensable — « il n'y a plus le droit à l'erreur », sans quoi « l'extrême droite finira à l'Élysée ».",
     chiffres: [],
     sources: [
@@ -1099,13 +1016,6 @@ var INITIAL_PROPOSITIONS = [
       { label: "Place Gre'net, 16 déc. 2026", url: "https://www.placegrenet.fr/2026/12/16/industrie-vie-chere-presidentielle-fabien-roussel-defend-sa-feuille-de-route-a-grenoble/696652" },
       { label: "Travailleur alpin, 17 déc. 2026", url: "https://travailleur-alpin.fr/2026/12/17/industrie-jeunesse-vie-chere-a-echirolles-fabien-roussel-marque-sa-difference/" }
     ] },
-  { id: "p163", candidateId: "tondelier", themeId: "institutions",
-    text: "Ralliement validé : les militants des Écologistes approuvent à 67 % l'accord de coalition négocié le 30 novembre avec La France insoumise ; Marine Tondelier retire sa candidature et assure sur RTL que ce ralliement à Jean-Luc Mélenchon n'est « pas un renoncement » (« chacun reste qui il est »).",
-    chiffres: [{ valeur: "67 %", contexte: "militants écologistes approuvant le ralliement (vote du 10 au 13 déc. 2026)" }, { valeur: "30 nov. 2026", contexte: "signature de l'accord de coalition avec La France insoumise" }],
-    sources: [
-      { label: "franceinfo, 13 déc. 2026", url: "https://www.franceinfo.fr/elections/les-militants-des-ecologistes-approuvent-a-67-le-ralliement-a-jean-luc-melenchon-pour-la-presidentielle_8327481.html" },
-      { label: "RTL, 14 déc. 2026", url: "https://www.rtl.fr/actu/politique/chacun-reste-qui-il-est-sur-rtl-marine-tondelier-assure-que-le-ralliement-des-ecologistes-a-la-candidature-de-melenchon-n-est-pas-un-renoncement-7900706927" }
-    ] },
   { id: "p164", candidateId: "melenchon", themeId: "ecologie",
     text: "Plan « droit à l'eau et à l'assainissement » en Guadeloupe : 2,3 milliards d'euros d'investissement sur un quinquennat, dont 670 millions dès la première année ; annulation des dettes des usagers liées aux anciens opérateurs ou à des services non rendus ; promesse d'une « opération d'intérêt national » de sept ans ; dénonce un manque de « volonté politique » plutôt qu'un problème technique.",
     chiffres: [{ valeur: "2,3 milliards €", contexte: "plan d'investissement sur le quinquennat" }, { valeur: "670 millions €", contexte: "dès la première année d'exécution du plan" }, { valeur: "40 %", contexte: "des usagers soumis à des coupures d'eau tournantes en 2026" }, { valeur: "10 000", contexte: "fuites par an dans le réseau, selon le Congrès de l'eau de juin" }, { valeur: "500 €", contexte: "dépense annuelle moyenne des ménages en bouteilles d'eau" }, { valeur: "7 ans", contexte: "opération d'intérêt national promise" }],
@@ -1117,12 +1027,6 @@ var INITIAL_PROPOSITIONS = [
     chiffres: [],
     sources: [
       { label: "BFMTV, 20 déc. 2026", url: "https://www.bfmtv.com/politique/elections/presidentielle/video-fabien-roussel-moi-president-de-la-republique-je-ne-mettrai-pas-fin-aux-investissements-annonces-sur-le-nucleaire_VN-202612200204.html" }
-    ] },
-  { id: "p166", candidateId: "glucksmann", themeId: "institutions",
-    text: "Soutien de l'ancien Premier ministre Bernard Cazeneuve, qui se dit « en soutien, en aide » d'un candidat « sur la bonne orientation » sans parler de « ralliement » ; Cazeneuve appelle à un « large rassemblement » allant de la gauche réformiste à la droite modérée ; Glucksmann assure vouloir « rassembler le plus largement possible », y compris avec « des personnalités centristes ».",
-    chiffres: [{ valeur: "2022", contexte: "départ du PS de Bernard Cazeneuve après l'accord Nupes" }],
-    sources: [
-      { label: "AFP, 18 déc. 2026" }
     ] }
 ];
 
